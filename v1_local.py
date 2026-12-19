@@ -6,7 +6,7 @@ Claude Desktop / Cursor launch this file as a subprocess and talk to it over std
 
 from fastmcp import FastMCP
 
-from notes_db import add_note, delete_note, list_notes
+from notes_db import add_note, delete_note, list_notes, search_notes
 
 mcp = FastMCP("notes")
 
@@ -27,6 +27,11 @@ def add_a_note(text: str) -> dict:
 def delete_a_note(note_id: int) -> str:
     """Delete a note by id."""
     return "deleted" if delete_note(owner="local", note_id=note_id) else "not found"
+
+@mcp.tool()
+def search_my_notes(query: str) -> list[dict]:
+    """Find notes whose text contains the given word or phrase (case-insensitive)."""
+    return search_notes(owner="local", query=query)
 
 
 if __name__ == "__main__":

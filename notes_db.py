@@ -40,3 +40,11 @@ def delete_note(owner: str, note_id: int) -> bool:
     with _conn() as conn:
         cur = conn.execute("DELETE FROM notes WHERE owner = ? AND id = ?", (owner, note_id))
     return cur.rowcount > 0
+
+def search_notes(owner: str, query: str) -> list[dict]:
+    with _conn() as conn:
+        rows = conn.execute(
+            "SELECT id, text, created_at FROM notes WHERE owner = ? AND text LIKE ? ORDER BY id",
+            (owner, f"%{query}%"),
+        ).fetchall()
+    return [dict(r) for r in rows]
